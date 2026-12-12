@@ -1,0 +1,104 @@
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prathmesh Learning Hub</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> 
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225142257290868"
+     crossorigin="anonymous"></script>
+    <link rel="icon" href="images/prathmesh-favicon.svg" type="image/svg+xml">
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+<body class="page-art-code">
+    <section class="sub-header">
+        <div id="navbar"></div>
+            <h1>OOP CODE OUTPUTS PDF </h1>
+    </section>
+    
+  <p style="text-align: center;">Click the links below to get output pdf</p>
+
+  <style>
+    .green-button {
+      width: 150px;
+      display: inline-block;
+      background-color: green;
+      color: white;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 5px;
+      text-align: center;
+    }
+  </style>
+
+  <div style="text-align: center;">
+    <h3>Practical 1</h3>
+    <a href="ooppra1a.html" class="green-button">Practical 1a</a>
+    <a href="ooppra1b.html" class="green-button">Practical 1b</a>
+    <p></p>
+    <hr>
+    
+    <h3>Practical 2</h3>
+    <a href="ooppra2a.html" class="green-button">Practical 2a</a>
+    <a href="ooppra2b.html" class="green-button">Practical 2b</a>
+    <p></p>
+    <hr>
+    
+    <h3>Practical 3</h3>
+    <a href="ooppra3a.html" class="green-button">Practical 3a</a>
+    <a href="ooppra3b.html" class="green-button">Practical 3b</a>
+    <a href="ooppra3c.html" class="green-button">Practical 3c</a>
+    <p></p>
+    <hr>
+    
+    <h3>Practical 4</h3>
+    <a href="ooppra4a.html" class="green-button">Practical 4a</a>
+    <a href="ooppra4b.html" class="green-button">Practical 4b</a>
+    <p></p>
+    <hr>
+    
+    <h3>Practical 5</h3>
+    <a href="ooppra5.html" class="green-button">Practical 5</a>
+    <p></p>
+    <hr>
+    
+    <h3>Practical 6</h3>
+    <a href="ooppra6a.html" class="green-button">Practical 6a</a>
+    <a href="ooppra6b.html" class="green-button">Practical 6b</a>
+    <p></p>
+    <hr>
+  </div>
+
+<!-------- footer ---------->
+
+
+
+
+<div id="footer"></div>
+
+<script>
+  // Dynamically load navbar and footer
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(data => document.getElementById("navbar").innerHTML = data);
+
+  fetch("footer.html")
+    .then(res => res.text())
+    .then(data => document.getElementById("footer").innerHTML = data);
+
+  // JavaScript for toggle menu
+  function showMenu() {
+    document.getElementById("navLinks").style.right = "0";
+  }
+
+  function hideMenu() {
+    document.getElementById("navLinks").style.right = "-200px";
+  }
+</script>
+
+</body>
+</html>    

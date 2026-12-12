@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Disclaimer | Prathmesh Learning Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5225142257290868" crossorigin="anonymous"></script>
+  <link rel="icon" href="images/prathmesh-favicon.svg" type="image/svg+xml">
+
+
+<style>
+    .page-link {
+        display: inline-block;
+        margin: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #4CAF50;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        text-align: center;
+    }
+
+    .page-link:hover {
+        background-color: #45a049;
+    }
+</style>
+
+</head>
+<body class="page-art-documents">
+  <section class="sub-header">
+    <div id="navbar"></div>
+</section>
+
+  <div class="container py-5">
+    <div class="card shadow-lg">
+      <div class="card-body">
+        <h1 class="card-title text-center mb-4">Disclaimer</h1>
+
+        <p>The information provided on <strong>Prathmesh Learning Hub</strong> (<a href="index.html">our website</a>) is for general informational and educational purposes only. While we strive to keep the content accurate and up-to-date, we make no guarantees of any kind about the completeness, reliability, or accuracy of the information.</p>
+
+        <h4>Educational Purpose</h4>
+        <p>This website is intended to assist students with learning and practicing coding and database concepts. Any outputs or examples are simplified and should not be used in professional environments without proper validation.</p>
+
+        <h4>External Links</h4>
+        <p>Our website may contain links to other websites or services. We have no control over the content and practices of those sites and cannot accept responsibility or liability for their respective policies.</p>
+
+        <h4>Professional Advice</h4>
+        <p>Any information on this site should not be considered professional or legal advice. Always consult a qualified professional for advice related to specific issues.</p>
+
+        <h4>Use at Your Own Risk</h4>
+        <p>Your use of the website and reliance on any information is solely at your own risk. Prathmesh Learning Hub will not be liable for any losses or damages in connection with the use of our website.</p>
+
+        <h4>Consent</h4>
+        <p>By using our website, you hereby consent to our disclaimer and agree to its terms.</p>
+
+        <h4>Update</h4>
+        <p>This Disclaimer may be updated or changed at any time. Any changes will be posted here.</p>
+
+        <hr />
+        <p class="mb-0">If you have any questions about this Disclaimer, you can contact us at: <br>
+        📧 <strong><a href="mailto:prathmchavan17@gmail.com">prathmchavan17@gmail.com</a></strong></p>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<div id="footer"></div> <!-- Placeholder for Footer -->
+
+<script>
+  // Dynamically load navbar and footer
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(data => document.getElementById("navbar").innerHTML = data);
+
+  fetch("footer.html")
+    .then(res => res.text())
+    .then(data => document.getElementById("footer").innerHTML = data);
+
+  // JavaScript for toggle menu
+  function showMenu() {
+    document.getElementById("navLinks").style.right = "0";
+  }
+
+  function hideMenu() {
+    document.getElementById("navLinks").style.right = "-200px";
+  }
+</script>
+
+</body>
+</html>

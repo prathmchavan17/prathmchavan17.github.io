@@ -1,0 +1,1533 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@property --pointer-x{
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 78%;
+}
+@property --pointer-y{
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 35%;
+}
+@property --pointer-rotate-x{
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+}
+@property --pointer-rotate-y{
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+}
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', 'Poppins', sans-serif;
+}
+.header{
+    min-height: 100vh;
+    width: 100%;
+    --pointer-x: 78%;
+    --pointer-y: 35%;
+    --pointer-rotate-x: 0deg;
+    --pointer-rotate-y: 0deg;
+    transition: --pointer-x .35s ease-out,--pointer-y .35s ease-out,
+                --pointer-rotate-x .65s ease-out,--pointer-rotate-y .65s ease-out;
+    background-color: #171717;
+    background-image: linear-gradient(rgba(23,23,23,.5),rgba(6,17,12,.64)),url(images/gemini-crystal-lotus-water.png);
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+.header::before,
+.header::after{
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+}
+.header::before{
+    inset: -3%;
+    background-image:
+        repeating-linear-gradient(104deg,transparent 0 47px,rgba(205,239,255,.14) 48px,transparent 49px 92px),
+        radial-gradient(circle at var(--pointer-x) var(--pointer-y),rgba(83,221,255,.2),transparent 32%),
+        radial-gradient(ellipse at 20% 80%,rgba(0,219,255,.13),transparent 42%),
+        radial-gradient(ellipse at 82% 18%,rgba(139,92,246,.16),transparent 40%),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.75) 0 1px,rgba(135,233,255,.22) 2px 7px,rgba(185,245,255,.58) 8px 9px,transparent 13px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.72) 0 1px,rgba(135,233,255,.2) 2px 9px,rgba(185,245,255,.52) 10px 11px,transparent 15px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 1px,rgba(135,233,255,.18) 2px 6px,rgba(185,245,255,.55) 7px 8px,transparent 12px);
+    background-size: 92px 220px,cover,cover,cover,28px 28px,36px 36px,24px 24px;
+    background-position: 0 -220px,var(--pointer-x) var(--pointer-y),center,center,12% 110%,72% 125%,44% 108%;
+    background-repeat: repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+    animation: heroBackdropDrift 24s ease-in-out infinite alternate,heroRainFall 8s linear infinite;
+}
+.header::after{
+    width: clamp(180px, 26vw, 500px);
+    aspect-ratio: 1;
+    top: 24%;
+    right: 7%;
+    border: 1px solid rgba(202,249,255,.4);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%,rgba(236,254,255,.72),rgba(63,220,255,.22) 23%,rgba(104,82,255,.16) 57%,transparent 72%);
+    box-shadow: inset -22px -20px 70px rgba(110,85,255,.25),0 0 90px rgba(50,205,255,.18);
+    transform-style: preserve-3d;
+    translate: 0 var(--hero-scroll-y,0px);
+    scale: var(--hero-scroll-scale,1);
+    animation: glassOrbFloat 9s ease-in-out infinite,glassOrbIntro 3s ease-out;
+    transition: filter .5s ease,opacity .5s ease;
+    opacity: .7;
+}
+.header:hover::after{
+    filter: brightness(1.2) saturate(1.15);
+    opacity: .9;
+}
+.home-page.scroll-3d-enabled .scroll-3d{
+    opacity: .35;
+    transform: perspective(1100px) rotateX(12deg) translateY(38px) scale(.96);
+    transform-origin: center bottom;
+    transition: opacity .65s ease,transform .85s cubic-bezier(.2,.8,.2,1);
+    transition-delay: var(--scroll-3d-delay,0ms);
+}
+.home-page.scroll-3d-enabled .scroll-3d.is-visible{
+    opacity: 1;
+    transform: perspective(1100px) rotateX(0) translateY(0) scale(1);
+}
+.home-lower{
+    background-color: #fff8f1;
+    background-image:
+        linear-gradient(rgba(255,250,242,.5),rgba(255,248,238,.58)),
+        url(images/gemini-crystal-lotus.png);
+    background-attachment: scroll,fixed;
+    background-position: center,center;
+    background-size: cover,cover;
+}
+.home-lower .cta{
+    background-image:
+        linear-gradient(rgba(34,14,30,.58),rgba(34,14,30,.68)),
+        url(images/gemini-crystal-lotus.png);
+    background-attachment: scroll,fixed;
+    background-position: center,center;
+    background-size: cover,cover;
+}
+.home-lower .footer.bg-dark{
+    --bs-bg-opacity: .82;
+}
+@media(prefers-reduced-motion:reduce){
+    .home-page .scroll-3d{
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .home-lower{
+        background-attachment: scroll,scroll;
+    }
+    .home-lower .cta{
+        background-attachment: scroll,scroll;
+    }
+}
+#navbar{
+    position: relative;
+    z-index: 2;
+}
+
+nav{
+    display: flex;
+    padding: 2% 4%;
+    justify-content: space-between;
+    align-items: center;
+}
+nav img{
+    width: 170px;
+    height: auto;
+}
+.nav-links{
+    flex: 1;
+    text-align: right;
+}
+.nav-links ul li{
+    list-style: none;
+    display: inline-block;
+    padding: 8px 12px;
+    position: relative;
+}
+.nav-links ul li a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+}
+.nav-links ul li::after{
+    content: '';
+    width: 0%;
+    height: 2px;
+    background: #f44336;
+    display: block;
+    margin: auto;
+    transition: .5s;    
+}
+.nav-links ul li:hover::after{
+    width: 100%;
+}
+nav .fa{
+    display: none;
+}
+
+.text-box{
+    width: 90%;
+    color: #fff;
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+.text-box h1{
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    text-shadow: 0 4px 32px rgba(5,8,22,.55);
+    animation: heroTextIn .9s cubic-bezier(.2,.8,.2,1) both;
+}
+.header .text-box h1,
+.sub-header h1{
+    color: transparent;
+    background: linear-gradient(105deg,#fff 12%,#b5f3ff 58%,#d2c3ff 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.header .text-box h1{
+    color:#eaf7ff;
+    background:none;
+    -webkit-text-fill-color:#eaf7ff;
+}
+.header .text-box h1 .hero-name{
+    display:inline-block;
+    color:#e4efff;
+    font-weight:600;
+    letter-spacing:.015em;
+    text-transform:uppercase;
+    background:linear-gradient(180deg,#ffffff 0%,#dce9fb 42%,#9fb5d2 100%);
+    background-size:200% 100%;
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 1px 0 rgba(199,218,245,.8),0 4px 0 rgba(67,83,106,.72),0 0 20px rgba(192,215,247,.28);
+    animation:heroNameReveal 1s .25s cubic-bezier(.2,.8,.2,1) both,heroNameShimmer 5s 1.5s ease-in-out infinite;
+}
+.text-box p{
+    margin: 20px 0 40px;
+    font-size: 14px;
+    color: #fff;
+    animation: heroTextIn .9s .15s cubic-bezier(.2,.8,.2,1) both;
+}
+.header .hero-btn{
+    transition: transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,background-color .35s ease,border-color .35s ease;
+    animation: heroTextIn .9s .3s cubic-bezier(.2,.8,.2,1) both;
+}
+.header .hero-btn:hover{
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 12px 32px rgba(35,201,255,.25);
+}
+@keyframes heroBackdropDrift{
+    from{transform:scale(1.02) translate3d(-.5%,0,0)}
+    to{transform:scale(1.08) translate3d(.5%,-.5%,0)}
+}
+@keyframes heroRainFall{
+    from{background-position:0 -220px,var(--pointer-x) var(--pointer-y),center,center,12% 110%,72% 125%,44% 108%}
+    to{background-position:0 0,var(--pointer-x) var(--pointer-y),center,center,18% -35%,66% -45%,51% -30%}
+}
+@keyframes glassOrbFloat{
+    0%,100%{transform:perspective(1000px) rotateY(calc(-16deg + var(--pointer-rotate-y))) rotateX(calc(10deg + var(--pointer-rotate-x))) translate3d(0,0,0)}
+    50%{transform:perspective(1000px) rotateY(calc(12deg + var(--pointer-rotate-y))) rotateX(calc(-8deg + var(--pointer-rotate-x))) translate3d(-14px,-24px,36px)}
+}
+@keyframes glassOrbIntro{
+    from{opacity:0;scale:.76;filter:blur(12px)}
+    70%{opacity:.9;filter:blur(0)}
+    to{opacity:.7;scale:1;filter:blur(0)}
+}
+@keyframes heroTextIn{
+    from{opacity:0;transform:translate3d(0,24px,0)}
+    to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes heroNameReveal{
+    0%{opacity:0;clip-path:inset(0 100% 0 0)}
+    70%{opacity:1;clip-path:inset(0)}
+    100%{opacity:1;clip-path:none}
+}
+@keyframes heroNameShimmer{
+    0%,100%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+}
+@media(prefers-reduced-motion:reduce){
+    .header,.header::before,.header::after,.text-box h1,.text-box p,.hero-name,.header .hero-btn,
+    .sub-header::before,.sub-header::after{
+        animation:none;
+        transition:none;
+    }
+    .header .text-box h1 .hero-name{
+        animation:none;
+    }
+}
+.hero-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #fff;
+    border: 1px solid #fff;
+    padding: 12px 34px;
+    font-size: 13px;
+    background: transparent;
+    position: relative;
+    cursor: pointer;
+    transition: 1s;
+}
+
+.hero-btn:hover{
+    border: 1px solid #f44336;
+    background: #f44336;
+}
+
+
+@media(max-width: 700px)
+{
+   .nav-links ul li
+    {
+        display: block;
+    }
+    .nav-links
+    {
+        position: fixed;
+        background: #f44336;
+        height: 100vh;
+        width: 200px;
+        top: 0;
+        right: -200px;
+        text-align: left;
+        z-index: 2;
+        transition: 0.5s;
+    }
+    .nav-links ul{
+        padding: 30px;
+    }
+    nav .fa{
+        display: block;
+        color: #fff;
+        margin: 10px;
+        font-size: 22px;
+        cursor: pointer; 
+    }
+    .text-box h1{
+        font-size: 20px;
+    }
+}
+
+/*---------- course --------*/
+
+.course{
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    padding-top: 100px;
+}
+h1{
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+}
+p{
+    color: #777;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 22px;
+    padding: 10px;
+}
+.row{
+    margin-top: 5%;
+    display: flex;
+    justify-content: space-between;  
+}
+  
+.course-col{
+    flex-basis: 31%;
+    background: #fff3f3;
+    border-radius: 10px;
+    margin-bottom: 5%;
+    padding: 20px 12px;
+    box-sizing: border-box;
+    transition: .5s;
+}
+h3{
+    text-align: center;
+    font-weight: 600;
+    margin: 10px 0;
+}
+.course-col:hover{
+    box-shadow: 0 0 20px 0px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width:700px){
+    .row{
+        flex-direction: column;
+    }
+} 
+
+/*---------------- campus ----------------*/
+
+.campus{
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    padding-top: 50px;
+}
+.campus-col{
+    flex-basis: 32%;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+.campus-col img{
+    width: 100%;
+}
+
+.layer{
+    background: transparent;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    position: absolute;
+    transition: .5s;
+}
+.layer:hover{
+    background: rgba(226, 0, 0, 0.7);
+}
+.layer h3{
+    width: 100%;
+    font-weight: 500;
+    color: #fff;
+    font-size: 26px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    position: absolute;
+    opacity: 0;
+    transition: .5s;
+}
+.layer:hover h3{
+    bottom: 49%;
+    opacity: 1;
+}
+
+/*-------------- Facilities ----------------*/
+
+.facility{
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    padding-top: 100px;
+}
+.facility-col{
+    flex-basis: 31%;
+    border-radius: 10px;
+    margin-bottom: 5%;
+    text-align: left;
+}
+.facility-col img{
+    width: 100%;
+    border-radius: 10px;
+}
+.facility-col p{
+    padding: 0;
+}
+.facility-col h3{
+    margin-top: 16px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+/*---------------- testimonials ------------------*/
+
+.testimonials{
+    width: 80%;
+    margin: auto;
+    padding-top: 100px;
+    text-align: center;
+}
+
+.testimonial-col{
+    flex-basis: 44%;
+    border-radius: 10px;
+    margin-bottom: 5%;
+    text-align: left;
+    background: #fff3f3;
+    padding: 25px;
+    cursor: pointer;
+    display: flex;
+}
+.testimonial-col img{
+    height: 40px;
+    margin-left: 5px;
+    margin-right: 30px;
+    border-radius: 50%;
+}
+.testimonial-col p{
+    padding: 0;
+}
+.testimonial-col h3{
+    margin-top: 15px;
+    text-align: left;
+}
+.testimonial-col .fa{
+    color: #f44336;
+}
+
+@media(max-width:700px){
+    .testimonial-col img{
+        margin-left: 0px;
+        margin-right: 15px;
+    }
+}
+
+/*-------- Call To Action ----------*/
+
+
+.cta{
+    margin: 100px auto;
+    width: 80%;
+    background-image: linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),url(images/banner2.jpg);
+    background-position: center;
+    background-size: cover;
+    border-radius: 10px;
+    text-align: center;
+    padding: 100px 0;
+}
+.cta h1{
+    color: #fff;
+    margin-bottom: 40px; 
+    padding: 0; 
+}
+
+@media(max-width:700px){
+    .cta h1{
+        font-size: 24px;
+    }
+}
+
+/*--------------Footer---------------*/
+
+.footer{
+    width: 100%;
+    text-align: center;
+    padding: 30px 0;
+}
+.footer h4{
+    margin-bottom: 25px;
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+.icons .fa{
+    color: #f44336;
+    margin: 0 13px;
+    cursor: pointer;
+    padding: 18px 0;
+}
+.fa-heart-o{
+    color: #f44336;
+}
+
+
+/*--------------- About Us Page --------------*/
+
+
+.sub-header{
+    height: 50vh;
+    width: 100%;
+    background-image: linear-gradient(90deg,rgba(23,23,23,.76),rgba(6,17,12,.4) 58%,rgba(23,23,23,.66)),url(images/gemini-crystal-lotus.png);
+    background-position: center;
+    background-size: cover;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+.sub-header::before,
+.sub-header::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-repeat: no-repeat;
+}
+.sub-header::before{
+    background-image:
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.85) 0 1px,rgba(135,233,255,.22) 2px 7px,rgba(185,245,255,.72) 8px 9px,rgba(185,245,255,.16) 10px,transparent 13px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 1px,rgba(135,233,255,.2) 2px 9px,rgba(185,245,255,.64) 10px 11px,rgba(185,245,255,.12) 12px,transparent 15px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.86) 0 1px,rgba(135,233,255,.18) 2px 6px,rgba(185,245,255,.66) 7px 8px,transparent 12px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.78) 0 1px,rgba(135,233,255,.18) 2px 7px,rgba(185,245,255,.62) 8px 9px,transparent 13px);
+    background-size: 30px 30px,38px 38px,24px 24px,26px 26px;
+    background-position: 12% 82%,35% 106%,68% 92%,89% 112%;
+    animation: waterBubbleRise 9s ease-in-out infinite;
+}
+.sub-header::after{
+    background-image:
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.82) 0 1px,rgba(135,233,255,.2) 2px 5px,rgba(185,245,255,.58) 6px 7px,transparent 10px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 1px,rgba(135,233,255,.18) 2px 8px,rgba(185,245,255,.5) 9px 10px,transparent 14px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.85) 0 1px,rgba(135,233,255,.2) 2px 6px,rgba(185,245,255,.56) 7px 8px,transparent 12px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 1px,rgba(135,233,255,.18) 2px 7px,rgba(185,245,255,.52) 8px 9px,transparent 13px);
+    background-size: 22px 22px,32px 32px,24px 24px,28px 28px;
+    background-position: 22% 106%,49% 92%,74% 106%,96% 78%;
+    opacity: .7;
+    animation: waterBubbleRise 12s 2s ease-in-out infinite;
+}
+.sub-header h1{
+    margin-top: 100px;
+    text-shadow: 0 4px 28px rgba(5,8,22,.72);
+    position: relative;
+    z-index: 1;
+    letter-spacing: -.035em;
+}
+@keyframes waterBubbleRise{
+    0%{opacity:0;transform:translate3d(0,35px,0)}
+    20%{opacity:.65}
+    80%{opacity:.5}
+    100%{opacity:0;transform:translate3d(0,-95px,0)}
+}
+.experiment-page{
+    background-image: linear-gradient(rgba(23,23,23,.5),rgba(6,17,12,.64)),url(images/gemini-crystal-lotus.png);
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    isolation: isolate;
+}
+.experiment-page::before,
+.experiment-page::after{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-repeat: no-repeat;
+}
+.experiment-page::before{
+    background-image:
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.85) 0 1px,rgba(135,233,255,.22) 2px 7px,rgba(91,194,225,.42) 8px 9px,transparent 13px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 1px,rgba(135,233,255,.2) 2px 9px,rgba(91,194,225,.38) 10px 11px,transparent 15px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.86) 0 1px,rgba(135,233,255,.18) 2px 6px,rgba(91,194,225,.4) 7px 8px,transparent 12px);
+    background-size: 30px 30px,38px 38px,24px 24px;
+    background-position: 12% 84%,49% 106%,82% 92%;
+    animation: waterBubbleRise 9s ease-in-out infinite;
+}
+.experiment-page::after{
+    background-image:
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.82) 0 1px,rgba(135,233,255,.2) 2px 5px,rgba(91,194,225,.38) 6px 7px,transparent 10px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 1px,rgba(135,233,255,.18) 2px 8px,rgba(91,194,225,.34) 9px 10px,transparent 14px);
+    background-size: 22px 22px,32px 32px;
+    background-position: 26% 108%,73% 114%;
+    opacity: .7;
+    animation: waterBubbleRise 12s 2s ease-in-out infinite;
+}
+.experiment-page>*{
+    position: relative;
+    z-index: 1;
+}
+@media(prefers-reduced-motion:reduce){
+    .sub-header::before,.sub-header::after,
+    .experiment-page::before,.experiment-page::after{
+        animation:none;
+        transition:none;
+    }
+}
+.about-us{
+    width: 80%;
+    margin: auto;
+    padding-top: 80px;
+    padding-bottom: 50px;
+}
+
+.about-col{
+    flex-basis: 48%;
+    padding: 30px 2px;
+}
+.about-col h1{
+    padding-top: 0;
+}
+.about-col p{
+    padding: 15px 0 25px;
+}
+
+.hero-btn.red-btn{
+    border: 1px solid #f44336;
+    background: transparent;
+    color: #f44336;
+}
+.hero-btn.red-btn:hover{
+    border: 1px solid #f44336;
+    background: #f44336;
+    color: #fff;
+}
+.hero-btn.red-btn::after{
+    background: #f44336;
+}
+.hero-btn.red-btn::before{
+    background: #f44336;
+}
+.content-image{
+    flex-basis: 50%;
+}
+.about-col img{
+    width: 100%;
+}
+
+/*---------- Blog Page -------------*/
+
+.blog-content{
+    width: 80%;
+    margin: auto;
+    padding: 60px 0;
+}
+.blog-left{
+    flex-basis: 65%;
+}
+.blog-right{
+    flex-basis: 32%;
+}
+.blog-left img{
+    width: 100%;
+}
+.blog-left h2{
+    color: #222;
+    font-weight: 600;
+    margin: 30px 0;
+}
+.blog-left p{
+    color: #999;
+    padding: 0;
+}
+
+.blog-right h3{
+    background: #f44336;
+    color: #fff;
+    padding: 7px 0;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+.blog-right div{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #555;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.comment-box{
+    border: 1px solid #ccc;
+    margin: 50px 0;
+    padding: 10px 20px;
+}
+
+.comment-box h3{
+    text-align: left;
+}
+.comment-form input, .comment-form textarea{
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+    background: #f0f0f0;
+}
+.comment-form button{
+    margin: 10px 0;
+}
+
+
+@media (max-width:700px){
+    .sub-header h1{
+        font-size: 24px;
+    }
+} 
+
+
+/*------- Contact Us Page ------------*/
+
+.location{
+    width: 80%;
+    margin: auto;
+    padding: 80px 0;
+}
+.location iframe{
+    width: 100%;
+}
+
+.contact-us{
+    width: 80%;
+    margin: auto;
+}
+.contact-col{
+    flex-basis: 48%;
+    margin-bottom: 30px;
+}
+
+.contact-col div{
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.contact-col div .fa{
+    font-size: 28px;
+    color: #f44336;
+    margin: 10px;
+    margin-right: 30px;
+}
+    
+.contact-col div p{
+    padding: 0;
+}
+.contact-col div h5{
+    font-size: 20px;
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: 400;
+    
+}
+.contact-col input, .contact-col textarea{
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 17px;
+    outline: none;
+    border: 1px solid #ccc;
+}
+
+.footer-link{
+    text-decoration: none;
+    color: #777;
+}
+
+body[class*="page-art-"]{
+    background-color: #fff8f1;
+    background-image:
+        linear-gradient(rgba(255,249,241,.72),rgba(255,248,238,.78)),
+        var(--page-art);
+    background-attachment: fixed;
+    background-position: center,center;
+    background-size: cover,cover;
+}
+body.page-art-code{
+    --page-art: url(images/gemini-crystal-lotus.png);
+}
+body.page-art-database{
+    --page-art: url(images/gemini-crystal-lotus.png);
+}
+body.page-art-practicals{
+    --page-art: url(images/gemini-crystal-lotus-water.png);
+}
+body.page-art-pdf{
+    --page-art: url(images/gemini-crystal-lotus-water.png);
+}
+body.page-art-library{
+    --page-art: url(images/gemini-crystal-lotus.png);
+}
+body.page-art-contact{
+    --page-art: url(images/gemini-crystal-lotus-water.png);
+}
+body.page-art-documents{
+    --page-art: url(images/gemini-crystal-lotus.png);
+}
+body.page-art-code .sub-header,
+body.page-art-database .sub-header,
+body.page-art-practicals .sub-header,
+body.page-art-pdf .sub-header,
+body.page-art-library .sub-header,
+body.page-art-contact .sub-header,
+body.page-art-documents .sub-header{
+    background-image:
+        linear-gradient(90deg,rgba(43,15,29,.82),rgba(43,15,29,.42) 58%,rgba(43,15,29,.7)),
+        var(--page-art);
+    background-position: center,center;
+    background-size: cover,cover;
+}
+body.page-art-practicals .header,
+body.page-art-pdf .header{
+    background-image:
+        linear-gradient(rgba(43,15,29,.44),rgba(43,15,29,.58)),
+        var(--page-art);
+    background-position: center,center;
+    background-size: cover,cover;
+}
+body.page-art-practicals.experiment-page{
+    background-image:
+        linear-gradient(rgba(255,249,241,.72),rgba(255,248,238,.78)),
+        var(--page-art);
+    background-attachment: fixed;
+    background-position: center,center;
+    background-size: cover,cover;
+}
+body.page-art-practicals .header::after,
+body.page-art-pdf .header::after{
+    border-color: rgba(255,232,175,.52);
+    background: radial-gradient(circle at 30% 25%,rgba(255,249,213,.78),rgba(255,176,66,.28) 25%,rgba(191,76,45,.18) 58%,transparent 74%);
+    box-shadow: inset -22px -20px 70px rgba(255,166,63,.24),0 0 90px rgba(255,181,77,.2);
+}
+body.home-page .header{
+    background-image:
+        linear-gradient(90deg,rgba(12,19,31,.92),rgba(17,26,41,.78) 45%,rgba(17,26,41,.32)),
+        url(images/gemini-crystal-lotus-water.png);
+    background-position:center,center calc(50% + var(--hero-scroll-y,0px));
+    background-size:cover,cover;
+    background-repeat:no-repeat,no-repeat;
+}
+body.home-page .text-box{
+    width:min(48%,680px);
+    left:8%;
+    transform:translateY(-50%);
+    text-align:left;
+}
+body.home-page .text-box h1{
+    max-width:660px;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(2.2rem,4.2vw,4.4rem);
+    font-weight:400;
+    line-height:1.05;
+    letter-spacing:.01em;
+    color:#f2f7ff;
+    -webkit-text-stroke:.35px rgba(223,241,255,.48);
+    text-shadow:0 0 5px rgba(229,244,255,.34),0 0 18px rgba(137,199,255,.42),0 0 42px rgba(116,172,255,.28);
+}
+body.home-page .text-box p{
+    max-width:540px;
+    width:100%;
+    box-sizing:border-box;
+    line-height:1.8;
+    text-align:left;
+    color:rgba(236,245,255,.92);
+    text-shadow:0 0 12px rgba(146,198,255,.34);
+    padding:12px 16px;
+    border:1px solid rgba(202,225,255,.16);
+    border-left:2px solid rgba(168,216,255,.48);
+    border-radius:0 14px 14px 0;
+    background:linear-gradient(115deg,rgba(219,238,255,.09),rgba(170,200,255,.025));
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 10px 32px rgba(0,0,0,.12);
+}
+body.home-page .nav-links ul li a{
+    color:rgba(242,248,255,.94);
+    text-shadow:0 0 12px rgba(164,210,255,.2);
+    transition:color .25s ease,text-shadow .25s ease;
+}
+body.home-page .nav-links ul li a:hover{
+    color:#d7f0ff;
+    text-shadow:0 0 14px rgba(148,211,255,.58);
+}
+body.home-page .header .hero-btn{
+    position:relative;
+    border:1px solid rgba(205,232,255,.66);
+    border-radius:999px;
+    color:#f5faff;
+    background:linear-gradient(135deg,rgba(222,242,255,.18),rgba(138,174,255,.08));
+    -webkit-backdrop-filter:blur(14px) saturate(155%);
+    backdrop-filter:blur(14px) saturate(155%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 26px rgba(0,0,0,.2),0 0 24px rgba(111,194,255,.18);
+    text-shadow:0 0 10px rgba(194,229,255,.42);
+    animation:heroTextIn .9s .3s cubic-bezier(.2,.8,.2,1) both,glassCtaPulse 5s 1.2s ease-in-out infinite;
+}
+body.home-page .header .hero-btn:hover{
+    border-color:rgba(223,244,255,.95);
+    color:#fff;
+    background:linear-gradient(135deg,rgba(224,245,255,.25),rgba(135,167,255,.16));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 12px 32px rgba(0,0,0,.25),0 0 34px rgba(111,194,255,.38);
+}
+@keyframes glassCtaPulse{
+    0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 26px rgba(0,0,0,.2),0 0 24px rgba(111,194,255,.18)}
+    50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 28px rgba(0,0,0,.22),0 0 36px rgba(111,194,255,.32)}
+}
+body.home-page .header::before{
+    filter:none;
+    background-image:
+        radial-gradient(ellipse at 80% 47%,rgba(187,210,242,.17),transparent 36%),
+        radial-gradient(ellipse at 76% 74%,rgba(103,126,160,.13),transparent 42%),
+        radial-gradient(circle at var(--pointer-x) var(--pointer-y),rgba(224,238,255,.17),transparent 25%),
+        linear-gradient(90deg,rgba(12,18,30,.24),transparent 72%);
+    background-size:cover,cover,cover,cover;
+    background-position:center,center,var(--pointer-x) var(--pointer-y),center;
+    background-repeat:no-repeat,no-repeat,no-repeat,no-repeat;
+    opacity:.78;
+    translate:0 var(--hero-scroll-y,0px);
+    scale:var(--hero-scroll-scale,1);
+    animation:heroCinematicAtmosphere 16s ease-in-out infinite alternate;
+}
+body.home-page .header::after{
+    display:none;
+}
+@keyframes heroCinematicAtmosphere{
+    from{opacity:.42;filter:blur(0);transform:scale(1.02) translate3d(-.35%,0,0)}
+    to{opacity:.84;filter:blur(1px);transform:scale(1.06) translate3d(.35%,-.4%,0)}
+}
+@keyframes heroPortalFloat{
+    0%,100%{transform:perspective(1200px) rotateY(calc(-14deg + var(--pointer-rotate-y))) rotateX(calc(8deg + var(--pointer-rotate-x))) rotateZ(-5deg) translate3d(0,0,0)}
+    50%{transform:perspective(1200px) rotateY(calc(12deg + var(--pointer-rotate-y))) rotateX(calc(-7deg + var(--pointer-rotate-x))) rotateZ(6deg) translate3d(-12px,-20px,28px)}
+}
+@media(max-width:768px){
+    body.home-page .header{
+        background-image:
+            linear-gradient(90deg,rgba(12,19,31,.92),rgba(17,26,41,.8) 55%,rgba(17,26,41,.4)),
+                url(images/gemini-crystal-lotus-water.png);
+        background-position:center,56% calc(50% + var(--hero-scroll-y,0px));
+        background-size:cover,auto 112%;
+    }
+    body.home-page .text-box{
+        width:86%;
+        left:7%;
+    }
+    body.home-page .text-box h1{
+        font-size:clamp(2rem,8vw,2.7rem);
+        line-height:1.04;
+    }
+    body.home-page .text-box p{
+        max-width:350px;
+        margin:18px 0 30px;
+        font-size:13px;
+        line-height:1.7;
+    }
+}
+body[class*="page-art-"] .sub-header h1{
+    background: linear-gradient(105deg,#fff9e9 12%,#ffe4a0 58%,#ffd1a0 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+@media(prefers-reduced-motion:reduce){
+    body[class*="page-art-"]{
+        background-attachment: scroll,scroll;
+    }
+    body.home-page .header{
+        background-position:center,center;
+    }
+    body.home-page .header::before,
+    body.home-page .header::after{
+        animation:none;
+    }
+    body.home-page .header .hero-btn{
+        animation:none;
+    }
+}
+
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6,
+body .sub-header h1{
+    text-shadow:0 0 10px rgba(160,205,255,.18),0 0 26px rgba(96,157,255,.12);
+}
+body p,
+body li,
+body label,
+body small,
+body td,
+body th,
+body blockquote{
+    text-shadow:0 0 10px rgba(140,193,255,.1);
+}
+body a{
+    text-shadow:0 0 10px rgba(133,194,255,.18);
+    transition:color .25s ease,text-shadow .25s ease;
+}
+body a:hover{
+    text-shadow:0 0 14px rgba(123,202,255,.42);
+}
+body button,
+body input[type="button"],
+body input[type="submit"],
+body input[type="reset"],
+body .btn,
+body .hero-btn,
+body .comment-form button{
+    color:#f5faff;
+    border:1px solid rgba(158,205,245,.56);
+    border-radius:12px;
+    background:linear-gradient(135deg,rgba(210,234,255,.2),rgba(113,157,235,.1));
+    -webkit-backdrop-filter:blur(14px) saturate(150%);
+    backdrop-filter:blur(14px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 7px 22px rgba(22,57,96,.16),0 0 20px rgba(94,170,255,.14);
+    text-shadow:0 0 10px rgba(190,226,255,.38);
+    transition:background .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease;
+}
+body .hero-btn.red-btn{
+    color:#f5faff;
+    border:1px solid rgba(158,205,245,.56);
+    background:linear-gradient(135deg,rgba(210,234,255,.2),rgba(113,157,235,.1));
+}
+body button:hover,
+body input[type="button"]:hover,
+body input[type="submit"]:hover,
+body input[type="reset"]:hover,
+body .btn:hover,
+body .hero-btn:hover,
+body .comment-form button:hover{
+    color:#fff;
+    border-color:rgba(198,231,255,.9);
+    background:linear-gradient(135deg,rgba(222,242,255,.3),rgba(126,171,255,.18));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 10px 28px rgba(22,57,96,.2),0 0 30px rgba(94,170,255,.3);
+    transform:translateY(-2px);
+}
+body .hero-btn.red-btn:hover{
+    color:#fff;
+    border-color:rgba(198,231,255,.9);
+    background:linear-gradient(135deg,rgba(222,242,255,.3),rgba(126,171,255,.18));
+}
+body input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
+body textarea,
+body select,
+body .form-control{
+    border:1px solid rgba(121,174,221,.4);
+    border-radius:10px;
+    background:rgba(205,228,250,.1);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 16px rgba(100,166,224,.08);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+body input:focus,
+body textarea:focus,
+body select:focus,
+body .form-control:focus{
+    border-color:rgba(106,190,255,.82);
+    box-shadow:0 0 0 3px rgba(93,177,255,.16),0 0 20px rgba(85,170,255,.18);
+}
+body :focus-visible{
+    outline:2px solid rgba(118,202,255,.9);
+    outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+    body a,
+    body button,
+    body input,
+    body textarea,
+    body select,
+    body .btn{
+        transition:none;
+    }
+}
+
+:root{
+    --site-charcoal:#171717;
+    --site-forest:#06110C;
+    --site-crimson:#A31C1B;
+    --site-text:#EDF1ED;
+    --site-muted:#B9C2BA;
+}
+html,
+body{
+    background-color:var(--site-charcoal);
+    color:var(--site-text);
+}
+body{
+    --bs-body-color:var(--site-text);
+    --bs-body-bg:var(--site-charcoal);
+}
+body p,
+body li,
+body label,
+body small,
+body td,
+body th,
+body blockquote{
+    color:#D2D9D3;
+    text-shadow:0 0 10px rgba(163,28,27,.12);
+}
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6,
+body .sub-header h1{
+    text-shadow:0 0 10px rgba(163,28,27,.22),0 0 26px rgba(6,17,12,.3);
+}
+body a{
+    color:#E9EEE9;
+    text-shadow:0 0 10px rgba(163,28,27,.16);
+}
+body a:hover{
+    color:#F08A84;
+    text-shadow:0 0 14px rgba(163,28,27,.48);
+}
+body .text-dark,
+body .text-body{
+    color:var(--site-text)!important;
+}
+body .text-muted,
+body .text-secondary{
+    color:var(--site-muted)!important;
+}
+body .text-primary,
+body .text-danger{
+    color:#E0706B!important;
+}
+body .text-success{
+    color:#A4C7AA!important;
+}
+body .bg-light,
+body .bg-white,
+body .card,
+body .course-col,
+body .testimonial-col,
+body .comment-box,
+body .blog-right,
+body .list-group-item,
+body .accordion-item{
+    color:var(--site-text)!important;
+    background-color:var(--site-forest)!important;
+    border-color:rgba(163,28,27,.34)!important;
+}
+body .bg-dark{
+    color:var(--site-text)!important;
+    background-color:var(--site-charcoal)!important;
+}
+body .bg-primary,
+body .bg-success{
+    color:var(--site-text)!important;
+    background-color:var(--site-forest)!important;
+}
+body .bg-danger{
+    color:#fff!important;
+    background-color:var(--site-crimson)!important;
+}
+body .border,
+body .border-top,
+body .border-bottom,
+body .border-start,
+body .border-end{
+    border-color:rgba(163,28,27,.38)!important;
+}
+body .nav-links{
+    background-color:var(--site-forest);
+}
+.nav-links ul li::after{
+    background:#A31C1B;
+}
+body .nav-links ul li a:hover{
+    color:#F08A84;
+}
+body .icons .fa,
+body .testimonial-col .fa,
+body .contact-col div .fa{
+    color:#C94843;
+}
+.layer:hover{
+    background:rgba(163,28,27,.74);
+}
+body .blog-left h2,
+body .contact-col div h5,
+body .blog-right div,
+body .footer-link{
+    color:var(--site-text);
+}
+body .blog-right h3{
+    color:#fff;
+    background:#A31C1B;
+}
+body[class*="page-art-"]{
+    background-color:#171717;
+    background-image:
+        linear-gradient(rgba(23,23,23,.5),rgba(6,17,12,.64)),
+        var(--page-art);
+}
+body[class*="page-art-"] .sub-header{
+    background-image:
+        linear-gradient(90deg,rgba(23,23,23,.76),rgba(6,17,12,.4) 58%,rgba(23,23,23,.66)),
+        var(--page-art);
+}
+body.page-art-practicals .header,
+body.page-art-pdf .header{
+    background-image:
+        linear-gradient(rgba(23,23,23,.36),rgba(6,17,12,.58)),
+        var(--page-art);
+}
+body.page-art-practicals.experiment-page{
+    background-color:#171717;
+    background-image:
+        linear-gradient(rgba(23,23,23,.5),rgba(6,17,12,.64)),
+        var(--page-art);
+}
+body:not(.home-page):not([class*="page-art-"]){
+    background-image:
+        linear-gradient(rgba(23,23,23,.54),rgba(6,17,12,.68)),
+        url(images/gemini-crystal-lotus.png);
+    background-attachment:fixed;
+    background-position:center;
+    background-size:cover;
+}
+body[class*="page-art-"] .sub-header h1{
+    background:linear-gradient(105deg,#F0EDE7 12%,#D96B66 58%,#A31C1B 100%);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+body.home-page .header{
+    background-image:
+        linear-gradient(90deg,rgba(23,23,23,.94),rgba(6,17,12,.8) 45%,rgba(6,17,12,.24) 88%),
+        url(images/gemini-crystal-lotus-water.png);
+    background-position:center,right calc(50% + var(--hero-scroll-y,0px));
+    background-size:cover,cover;
+    background-repeat:no-repeat,no-repeat;
+}
+body.home-page .text-box h1{
+    color:#F0EDE7;
+    text-shadow:0 0 8px rgba(163,28,27,.34),0 0 34px rgba(6,17,12,.42);
+}
+body.home-page .header .text-box h1 .hero-name{
+    color:#E9D1CE;
+    background:linear-gradient(180deg,#F5F0EA 0%,#D98B86 46%,#A31C1B 100%);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 1px 0 rgba(163,28,27,.9),0 4px 0 rgba(50,14,13,.85),0 0 20px rgba(163,28,27,.38);
+}
+body.home-page .text-box p{
+    color:#E4E9E4;
+    border-color:rgba(163,28,27,.34);
+    border-left-color:rgba(163,28,27,.78);
+    background:linear-gradient(115deg,rgba(6,17,12,.76),rgba(23,23,23,.46));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 32px rgba(0,0,0,.24);
+    text-shadow:0 0 12px rgba(163,28,27,.2);
+}
+body.home-page .nav-links ul li a{
+    color:#F0EDE7;
+    text-shadow:0 0 10px rgba(163,28,27,.2);
+}
+body.home-page .nav-links ul li a:hover{
+    color:#F08A84;
+    text-shadow:0 0 14px rgba(163,28,27,.55);
+}
+body.home-page .header .hero-btn{
+    border-color:rgba(163,28,27,.7);
+    color:#F4EFEB;
+    background:linear-gradient(135deg,rgba(6,17,12,.86),rgba(163,28,27,.28));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 26px rgba(0,0,0,.3),0 0 24px rgba(163,28,27,.24);
+    text-shadow:0 0 10px rgba(243,200,195,.32);
+}
+body.home-page .header .hero-btn:hover{
+    border-color:rgba(224,112,107,.95);
+    color:#fff;
+    background:linear-gradient(135deg,rgba(6,17,12,.9),rgba(163,28,27,.52));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 32px rgba(0,0,0,.34),0 0 34px rgba(163,28,27,.42);
+}
+@keyframes glassCtaPulse{
+    0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 26px rgba(0,0,0,.3),0 0 24px rgba(163,28,27,.24)}
+    50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.27),0 8px 28px rgba(0,0,0,.32),0 0 36px rgba(163,28,27,.4)}
+}
+body.home-page .home-lower{
+    background-color:#171717;
+    background-image:
+        linear-gradient(rgba(23,23,23,.56),rgba(6,17,12,.7)),
+        url(images/gemini-crystal-lotus.png);
+}
+body.home-page .home-lower .cta{
+    background-image:
+        linear-gradient(rgba(6,17,12,.72),rgba(23,23,23,.8)),
+        url(images/gemini-crystal-lotus-water.png);
+    border:1px solid rgba(163,28,27,.44);
+    box-shadow:0 18px 48px rgba(0,0,0,.28),0 0 28px rgba(163,28,27,.12);
+}
+@media(max-width:768px){
+    body.home-page .header{
+        background-position:center,56% calc(50% + var(--hero-scroll-y,0px));
+        background-size:cover,auto 112%;
+    }
+}
+body input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
+body textarea,
+body select,
+body .form-control{
+    color:#EDF1ED;
+    border-color:rgba(163,28,27,.4);
+    background-color:rgba(6,17,12,.74);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 16px rgba(163,28,27,.08);
+}
+body input::placeholder,
+body textarea::placeholder{
+    color:rgba(237,241,237,.58);
+}
+body input:focus,
+body textarea:focus,
+body select:focus,
+body .form-control:focus{
+    color:#fff;
+    border-color:rgba(224,112,107,.88);
+    box-shadow:0 0 0 3px rgba(163,28,27,.18),0 0 20px rgba(163,28,27,.22);
+}
+body button,
+body input[type="button"],
+body input[type="submit"],
+body input[type="reset"],
+body .btn,
+body .hero-btn,
+body .comment-form button{
+    color:#F4F2ED;
+    border-color:rgba(163,28,27,.66);
+    background:linear-gradient(135deg,rgba(6,17,12,.9),rgba(163,28,27,.28));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 7px 22px rgba(0,0,0,.28),0 0 20px rgba(163,28,27,.18);
+    text-shadow:0 0 10px rgba(241,204,199,.3);
+}
+body .hero-btn.red-btn{
+    color:#F4F2ED;
+    border-color:rgba(163,28,27,.66);
+    background:linear-gradient(135deg,rgba(6,17,12,.9),rgba(163,28,27,.28));
+}
+body button:hover,
+body input[type="button"]:hover,
+body input[type="submit"]:hover,
+body input[type="reset"]:hover,
+body .btn:hover,
+body .hero-btn:hover,
+body .comment-form button:hover{
+    color:#fff;
+    border-color:rgba(224,112,107,.95);
+    background:linear-gradient(135deg,rgba(6,17,12,.88),rgba(163,28,27,.5));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 10px 28px rgba(0,0,0,.32),0 0 30px rgba(163,28,27,.36);
+}
+body .hero-btn.red-btn:hover{
+    color:#fff;
+    border-color:rgba(224,112,107,.95);
+    background:linear-gradient(135deg,rgba(6,17,12,.88),rgba(163,28,27,.5));
+}
+body :focus-visible{
+    outline-color:#D96B66;
+}
+body:not(.home-page) .header::before{
+    background-image:
+        repeating-linear-gradient(104deg,transparent 0 47px,rgba(224,112,107,.12) 48px,transparent 49px 92px),
+        radial-gradient(circle at var(--pointer-x) var(--pointer-y),rgba(163,28,27,.2),transparent 32%),
+        radial-gradient(ellipse at 20% 80%,rgba(6,17,12,.24),transparent 42%),
+        radial-gradient(ellipse at 82% 18%,rgba(163,28,27,.12),transparent 40%),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.75) 0 1px,rgba(224,112,107,.22) 2px 7px,rgba(210,226,211,.5) 8px 9px,transparent 13px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.72) 0 1px,rgba(224,112,107,.2) 2px 9px,rgba(210,226,211,.46) 10px 11px,transparent 15px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 1px,rgba(224,112,107,.18) 2px 6px,rgba(210,226,211,.48) 7px 8px,transparent 12px);
+}
+body.home-page .header::before{
+    background-image:
+        radial-gradient(ellipse at 80% 47%,rgba(163,28,27,.16),transparent 36%),
+        radial-gradient(ellipse at 76% 74%,rgba(75,111,83,.16),transparent 42%),
+        radial-gradient(circle at var(--pointer-x) var(--pointer-y),rgba(224,112,107,.14),transparent 25%),
+        linear-gradient(90deg,rgba(6,17,12,.24),transparent 72%);
+}
+body:not(.home-page) .header::after{
+    border-color:rgba(224,112,107,.38);
+    background:radial-gradient(circle at 30% 25%,rgba(245,240,234,.62),rgba(163,28,27,.2) 23%,rgba(6,17,12,.24) 57%,transparent 72%);
+    box-shadow:inset -22px -20px 70px rgba(163,28,27,.2),0 0 90px rgba(163,28,27,.16);
+}
+body.page-art-practicals .header::after,
+body.page-art-pdf .header::after{
+    border-color:rgba(224,112,107,.38);
+    background:radial-gradient(circle at 30% 25%,rgba(245,240,234,.62),rgba(163,28,27,.2) 23%,rgba(6,17,12,.24) 57%,transparent 72%);
+    box-shadow:inset -22px -20px 70px rgba(163,28,27,.2),0 0 90px rgba(163,28,27,.16);
+}
+body .sub-header::before{
+    background-image:
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.85) 0 1px,rgba(224,112,107,.22) 2px 7px,rgba(210,226,211,.58) 8px 9px,rgba(210,226,211,.14) 10px,transparent 13px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 1px,rgba(224,112,107,.2) 2px 9px,rgba(210,226,211,.5) 10px 11px,rgba(210,226,211,.12) 12px,transparent 15px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.86) 0 1px,rgba(224,112,107,.18) 2px 6px,rgba(210,226,211,.52) 7px 8px,transparent 12px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.78) 0 1px,rgba(224,112,107,.18) 2px 7px,rgba(210,226,211,.5) 8px 9px,transparent 13px);
+}
+body .sub-header::after{
+    background-image:
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.82) 0 1px,rgba(224,112,107,.2) 2px 5px,rgba(210,226,211,.48) 6px 7px,transparent 10px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 1px,rgba(224,112,107,.18) 2px 8px,rgba(210,226,211,.42) 9px 10px,transparent 14px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.85) 0 1px,rgba(224,112,107,.2) 2px 6px,rgba(210,226,211,.46) 7px 8px,transparent 12px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 1px,rgba(224,112,107,.18) 2px 7px,rgba(210,226,211,.44) 8px 9px,transparent 13px);
+}
+body.experiment-page::before{
+    background-image:
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.85) 0 1px,rgba(224,112,107,.22) 2px 7px,rgba(210,226,211,.42) 8px 9px,transparent 13px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 1px,rgba(224,112,107,.2) 2px 9px,rgba(210,226,211,.38) 10px 11px,transparent 15px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.86) 0 1px,rgba(224,112,107,.18) 2px 6px,rgba(210,226,211,.4) 7px 8px,transparent 12px);
+}
+body.experiment-page::after{
+    background-image:
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.82) 0 1px,rgba(224,112,107,.2) 2px 5px,rgba(210,226,211,.38) 6px 7px,transparent 10px),
+        radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 1px,rgba(224,112,107,.18) 2px 8px,rgba(210,226,211,.34) 9px 10px,transparent 14px);
+}
+body a,
+body button,
+body input[type="button"],
+body input[type="submit"],
+body input[type="reset"],
+body [role="button"],
+body [onclick]{
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    transition:color .18s ease,text-shadow .18s ease,transform .16s cubic-bezier(.2,.8,.2,1),scale .16s cubic-bezier(.2,.8,.2,1),translate .16s cubic-bezier(.2,.8,.2,1),filter .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+body a:active{
+    color:#fff;
+    text-shadow:0 0 14px rgba(224,112,107,.64);
+}
+body button:active,
+body input[type="button"]:active,
+body input[type="submit"]:active,
+body input[type="reset"]:active,
+body .btn:active,
+body .hero-btn:active,
+body .green-button:active,
+body .practical-btn:active,
+body .header .hero-btn:active,
+body [role="button"]:active{
+    border-color:rgba(245,240,234,.88);
+    box-shadow:inset 0 2px 12px rgba(245,240,234,.24),0 0 28px rgba(163,28,27,.34);
+    filter:brightness(1.12) saturate(1.12);
+    scale:.96;
+    translate:0 1px;
+}
+body [onclick]:active:not(a):not(button):not(input){
+    border-color:rgba(245,240,234,.72)!important;
+    box-shadow:inset 0 1px 16px rgba(245,240,234,.2),0 8px 24px rgba(163,28,27,.26);
+    filter:brightness(1.1) saturate(1.08);
+    scale:.985;
+    translate:0 1px;
+}
+body .course-col[onclick]:active{
+    background-color:rgba(6,17,12,.86)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(165%);
+    backdrop-filter:blur(18px) saturate(165%);
+}
+@media(prefers-reduced-motion:reduce){
+    body a,
+    body button,
+    body input[type="button"],
+    body input[type="submit"],
+    body input[type="reset"],
+    body [role="button"],
+    body [onclick]{
+        transition:none;
+    }
+    body button:active,
+    body input[type="button"]:active,
+    body input[type="submit"]:active,
+    body input[type="reset"]:active,
+    body .btn:active,
+    body .hero-btn:active,
+    body .green-button:active,
+    body .practical-btn:active,
+    body .header .hero-btn:active,
+    body [role="button"]:active,
+    body [onclick]:active:not(a):not(button):not(input){
+        scale:1;
+        translate:none;
+    }
+}
+
